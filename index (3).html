@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Простой макет</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #e6e6e6; /* Цвет фона всей страницы */
+        }
+
+        /* Главный блок на весь экран */
+        .главный-блок {
+            display: grid;
+            /* Высота ровно в размер окна браузера */
+            min-height: 100vh; 
+            /* Убираем max-width, чтобы растягивалось на 100% ширины */
+            width: 100%;
+            
+            /* 3 строки: шапка (auto), центр (1fr - всё свободное место), подвал (auto) */
+            grid-template-rows: auto 1fr auto; 
+        }
+
+        .шапка {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            padding: 30px 40px; /* Увеличили отступы для красоты */
+            /* Фон не нужен, так как он общий у body и главного блока */
+        }
+
+        .логотип {
+            font-size: 24px;
+            font-weight: bold;
+            letter-spacing: 3px;
+        }
+
+        .меню {
+            display: grid;
+            grid-template-columns: repeat(6, auto);
+            gap: 20px;
+            justify-content: end;
+        }
+
+        .меню a {
+            text-decoration: none;
+            color: black;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .центр {
+            display: grid;
+            align-content: center;
+            justify-items: center;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .заголовок {
+            font-size: 60px; /* Сделал чуть больше */
+            letter-spacing: 10px;
+            margin-bottom: 20px;
+        }
+
+        .текст {
+            font-size: 14px;
+            max-width: 400px;
+            margin-bottom: 30px;
+            line-height: 1.5;
+        }
+
+        .кнопка {
+            text-decoration: none;
+            color: black;
+            border: 1px solid black;
+            padding: 12px 25px;
+            font-size: 12px;
+            font-weight: bold;
+            background-color: transparent;
+        }
+
+        .кнопка:hover {
+            background-color: black;
+            color: white;
+        }
+
+        .подвал {
+            background-color: #333;
+            color: white;
+            display: grid;
+            align-content: center;
+            justify-items: center;
+            font-size: 14px;
+            padding: 40px; /* Сделал подвал повыше */
+        }
+    </style>
+</head>
+<body>
+
+    <div class="главный-блок">
+
+        <header class="шапка">
+            <div class="логотип">TRI-O</div>
+            
+            <nav class="меню">
+                <a href="#">HOME</a>
+                <a href="#">PAGES</a>
+                <a href="#">SHOP</a>
+                <a href="#">BLOG</a>
+                <a href="#">PORTFOLIO</a>
+                <a href="#">ELEMENTS</a>
+            </nav>
+        </header>
+
+        <main class="центр">
+            <h1 class="заголовок">MINIMALISM</h1>
+            <p class="текст">
+                Responsive & Retina ready, Tri-o looks awesome and elegant on all devices and screen sizes.
+            </p>
+            <a href="#" class="кнопка">BUY THEME NOW</a>
+        </main>
+
+        <footer class="подвал">
+            <p>Cайт разработан для ITHUB</p>
+        </footer>
+
+    </div>
+
+</body>
+</html>
